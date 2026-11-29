@@ -39,6 +39,32 @@ namespace UsersAndBooks
 
         public async Task<bool> LogIn(string username, string password)
         {
+            bool userFound = false;
+            
+            try
+            {
+                List<User> users = await GetUsers();
+                foreach (User user in users)
+                {
+                    if (user.username == username && user.password == password)
+                    {
+                        userFound = true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return false;
+            }
+
+            return userFound;
+        }
+
+        public async Task<List<User>> GetUsers()
+        {
+            List<User> users = new List<User>();
+
             try
             {
                 MySqlConnection c = new MySqlConnection();
@@ -46,17 +72,26 @@ namespace UsersAndBooks
                 await c.OpenAsync();
                 MySqlCommand cmd = new MySqlCommand();
                 cmd.Connection = c;
-                cmd.CommandText = "SELECT users.username, users.password FROM userbook_db.users;";
-
-                //TODO: the rest of this using reader
-
-                return true;
+                cmd.CommandText = "SELECT * FROM userbook_db.users;";
+                var reader = await cmd.ExecuteReaderAsync();
+                while (await reader.ReadAsync())
+                {
+                    User user = new User();
+                    user.userID = reader.GetInt32(0);
+                    user.username = reader.GetString(1);
+                    user.name = reader.GetString(2);
+                    user.password = reader.GetString(3);
+                    user.email = reader.GetString(4);
+                    user.extraInfo = reader.GetString(5);
+                    users.Add(user);
+                }
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex.Message);
-                return false;
             }
+
+            return users;
         }
     }
 }
