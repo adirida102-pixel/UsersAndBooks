@@ -51,6 +51,16 @@ namespace UsersAndBooks
                         userFound = true;
                     }
                 }
+                //MySqlConnection c = new MySqlConnection();
+                //c.ConnectionString = "Server=localhost;Port=3306;Database=userbook_db;Uid=root;Pwd=josh17rog;";
+                //await c.OpenAsync();
+                //MySqlCommand cmd = new MySqlCommand();
+                //cmd.Connection = c;
+                //cmd.CommandText = "SELECT * FROM `userbook_db`.`users` WHERE ('username' = @username AND 'password' = @password);";
+                //cmd.Parameters.AddWithValue("@username", username);
+                //cmd.Parameters.AddWithValue("@password", password);
+                //var reader = await cmd.ExecuteReaderAsync();
+                //userFound = reader.HasRows;
             }
             catch (Exception ex)
             {
@@ -92,6 +102,19 @@ namespace UsersAndBooks
             }
 
             return users;
+        }
+
+        public async Task<bool> DeleteUser(string username, string password, string email)
+        {
+            MySqlConnection c = new MySqlConnection();
+            c.ConnectionString = "Server=localhost;Port=3306;Database=userbook_db;Uid=root;Pwd=josh17rog;";
+            await c.OpenAsync();
+            MySqlCommand cmd = new MySqlCommand();
+            cmd.Connection = c;
+            cmd.CommandText = "DELETE FROM `userbook_db`.`users` WHERE ('username' = @username AND 'password' = @password AND 'email' = @email);";
+            cmd.Parameters.AddWithValue("@username", username);
+            cmd.Parameters.AddWithValue("@password", password);
+            cmd.Parameters.AddWithValue("@email", email);
         }
     }
 }

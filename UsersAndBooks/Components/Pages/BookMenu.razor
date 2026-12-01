@@ -1,6 +1,179 @@
 ﻿@page "/bookmenu"
-<h3>BookMenu</h3>
+@inject NavigationManager Navigation
 
-@code {
+<style>
+    .page-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f3efe6 0%, #e4dcd0 100%);
+        padding: 20px;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-}
+    .split-card {
+        display: flex;
+        max-width: 820px;
+        width: 100%;
+        background-color: #ffffff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(44, 34, 30, 0.12);
+    }
+
+    .brand-panel {
+        flex: 0.9;
+        background: linear-gradient(160deg, #3e2723 0%, #5d4037 100%);
+        color: #fdfbf7;
+        padding: 45px 35px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+    }
+
+    .brand-icon {
+        font-size: 42px;
+        margin-bottom: 16px;
+    }
+
+    .brand-panel h1 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 28px;
+        margin: 0 0 14px 0;
+        line-height: 1.25;
+        color: #f5e6ca;
+    }
+
+    .brand-panel p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #d7ccc8;
+        margin: 0;
+    }
+
+    .nav-actions {
+        margin-top: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-btn {
+        width: 100%;
+        padding: 11px 16px;
+        background-color: rgba(255, 255, 255, 0.12);
+        color: #fdfbf7;
+        border: 1px solid rgba(245, 230, 202, 0.35);
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-align: center;
+    }
+
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.22);
+            border-color: #f5e6ca;
+            transform: translateY(-1px);
+        }
+
+    .menu-panel {
+        flex: 1.3;
+        padding: 40px 45px;
+        background-color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .menu-header {
+        margin-bottom: 28px;
+    }
+
+        .menu-header h2 {
+            margin: 0 0 6px 0;
+            color: #2c221e;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .menu-header span {
+            color: #795548;
+            font-size: 14px;
+        }
+
+    .menu-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .action-btn {
+        width: 100%;
+        padding: 15px 18px;
+        background: linear-gradient(135deg, #6d4c41 0%, #4e342e 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(78, 52, 46, 0.28);
+        }
+
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+    @@media (max-width: 720px) {
+        .split-card {
+            flex-direction: column;
+        }
+
+        .brand-panel {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .menu-panel {
+            padding: 30px 24px;
+        }
+    }
+</style>
+
+<div class="page-wrapper">
+    <div class="split-card">
+        <div class="brand-panel">
+            <div class="brand-icon">📖</div>
+            <h1>Book Catalog</h1>
+            <p>Add new titles to the shelf, edit existing book records, remove entries, or browse the entire library.</p>
+
+            <div class="nav-actions">
+                <button class="nav-btn" @onclick='() => Navigation.NavigateTo("/")'>Back to Home</button>
+            </div>
+        </div>
+
+        <div class="menu-panel">
+            <div class="menu-header">
+                <h2>Book Menu</h2>
+                <span>Select an action to manage books</span>
+            </div>
+
+            <div class="menu-buttons">
+                <button class="action-btn" @onclick='() => Navigation.NavigateTo("/bookinsert")'>Insert Book</button>
+                <button class="action-btn" @onclick='() => Navigation.NavigateTo("/bookupdate")'>Update Book</button>
+                <button class="action-btn" @onclick='() => Navigation.NavigateTo("/bookdelete")'>Delete Book</button>
+                <button class="action-btn" @onclick='() => Navigation.NavigateTo("/bookgetall")'>Get All Books</button>
+            </div>
+        </div>
+    </div>
+</div>
