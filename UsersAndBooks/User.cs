@@ -106,15 +106,26 @@ namespace UsersAndBooks
 
         public async Task<bool> DeleteUser(string username, string password, string email)
         {
-            MySqlConnection c = new MySqlConnection();
-            c.ConnectionString = "Server=localhost;Port=3306;Database=userbook_db;Uid=root;Pwd=josh17rog;";
-            await c.OpenAsync();
-            MySqlCommand cmd = new MySqlCommand();
-            cmd.Connection = c;
-            cmd.CommandText = "DELETE FROM `userbook_db`.`users` WHERE ('username' = @username AND 'password' = @password AND 'email' = @email);";
-            cmd.Parameters.AddWithValue("@username", username);
-            cmd.Parameters.AddWithValue("@password", password);
-            cmd.Parameters.AddWithValue("@email", email);
+            try
+            {
+                MySqlConnection c = new MySqlConnection();
+                c.ConnectionString = "Server=localhost;Port=3306;Database=userbook_db;Uid=root;Pwd=josh17rog;";
+                await c.OpenAsync();
+                MySqlCommand cmd = new MySqlCommand();
+                cmd.Connection = c;
+                cmd.CommandText = "DELETE FROM `userbook_db`.`users` WHERE ('username' = @username AND 'password' = @password AND 'email' = @email);";
+                cmd.Parameters.AddWithValue("@username", username);
+                cmd.Parameters.AddWithValue("@password", password);
+                cmd.Parameters.AddWithValue("@email", email);
+
+                await cmd.ExecuteNonQueryAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return false;
+            }
         }
     }
 }

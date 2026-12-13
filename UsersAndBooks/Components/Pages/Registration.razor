@@ -2,6 +2,9 @@
 @using UsersAndBooks
 @inject NavigationManager Navigation
 
+@using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
+@inject ProtectedSessionStorage MySession
+
 <style>
     .page-wrapper {
         min-height: 100vh;
@@ -259,10 +262,7 @@
 
             <div class="nav-actions">
                 <button class="nav-btn" @onclick="GoToUserMenu">User Menu</button>
-                @if (isAuthenticated)
-                {
-                    <button class="nav-btn nav-btn-highlight" @onclick="GoToBookMenu">Book Menu</button>
-                }
+                <button class="nav-btn nav-btn-highlight" @onclick="GoToBookMenu">Book Menu</button>
             </div>
         </div>
 
@@ -367,10 +367,12 @@
 
         if (isSuccess)
         {
-            isAuthenticated = true;
-            statusMessage = "Logged in successfully.";
-            loginUsername = string.Empty;
-            loginPassword = string.Empty;
+            // isAuthenticated = true;
+            // statusMessage = "Logged in successfully.";
+            // loginUsername = string.Empty;
+            // loginPassword = string.Empty;
+            await MySession.SetAsync("name", username);
+            Navigation.NavigateTo("/usermenu");
         }
         else
         {
@@ -385,13 +387,15 @@
 
         if (isSuccess)
         {
-            isAuthenticated = true;
-            statusMessage = "Registration completed successfully.";
-            username = string.Empty;
-            name = string.Empty;
-            password = string.Empty;
-            email = string.Empty;
-            extraInfo = string.Empty;
+            // isAuthenticated = true;
+            // statusMessage = "Registration completed successfully.";
+            // username = string.Empty;
+            // name = string.Empty;
+            // password = string.Empty;
+            // email = string.Empty;
+            // extraInfo = string.Empty;
+            await MySession.SetAsync("name", username);
+            Navigation.NavigateTo("/usermenu");
         }
         else
         {
