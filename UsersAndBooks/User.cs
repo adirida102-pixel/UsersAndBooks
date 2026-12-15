@@ -11,7 +11,7 @@ namespace UsersAndBooks
         public string email { get; set; }
         public string extraInfo { get; set; }
 
-        public async Task<bool> Registration(string username, string name, string password, string email, string extraInfo)
+        public static async Task<bool> Registration(string username, string name, string password, string email, string extraInfo)
         {
             try
             {
@@ -37,7 +37,7 @@ namespace UsersAndBooks
             }
         }
 
-        public async Task<bool> LogIn(string username, string password)
+        public static async Task<bool> LogIn(string username, string password)
         {
             bool userFound = false;
             
@@ -71,7 +71,7 @@ namespace UsersAndBooks
             return userFound;
         }
 
-        public async Task<List<User>> GetUsers()
+        public static async Task<List<User>> GetUsers()
         {
             List<User> users = new List<User>();
 
@@ -104,7 +104,7 @@ namespace UsersAndBooks
             return users;
         }
 
-        public async Task<bool> DeleteUser(string username, string password, string email)
+        public static async Task<bool> DeleteUser(string username, string password, string email)
         {
             try
             {
@@ -113,7 +113,7 @@ namespace UsersAndBooks
                 await c.OpenAsync();
                 MySqlCommand cmd = new MySqlCommand();
                 cmd.Connection = c;
-                cmd.CommandText = "DELETE FROM `userbook_db`.`users` WHERE ('username' = @username AND 'password' = @password AND 'email' = @email);";
+                cmd.CommandText = "DELETE FROM `userbook_db`.`users` WHERE (`username` = @username AND `password` = @password AND `email` = @email);";
                 cmd.Parameters.AddWithValue("@username", username);
                 cmd.Parameters.AddWithValue("@password", password);
                 cmd.Parameters.AddWithValue("@email", email);
@@ -127,5 +127,32 @@ namespace UsersAndBooks
                 return false;
             }
         }
+
+        public static async Task<bool> UpdateUser(string username, string oldPassword, string newPassword, string email, string extraInfo)
+        {
+            try
+            {
+                MySqlConnection c = new MySqlConnection();
+                c.ConnectionString = "Server=localhost;Port=3306;Database=userbook_db;Uid=root;Pwd=josh17rog;";
+                await c.OpenAsync();
+                MySqlCommand cmd = new MySqlCommand();
+                cmd.Connection = c;
+                cmd.CommandText = "UPDATE `userbook_db`.`users` SET `password` = @newPassword, `email` = @email, `extra_info` = @extraInfo WHERE (`username` = @username) AND (`password` = @oldPassword);";
+                cmd.Parameters.AddWithValue("@username", username);
+                cmd.Parameters.AddWithValue("@newPassword", newPassword);
+                cmd.Parameters.AddWithValue("@email", email);
+                cmd.Parameters.AddWithValue("@extraInfo", extraInfo);
+                cmd.Parameters.AddWithValue("@oldPassword", oldPassword);
+
+                int rowsAffected = await cmd.ExecuteNonQueryAsync();
+                return rowsAffected > 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return false;
+            }
+        }
     }
 }
+// ADD OLD INFO AS DEFAULT

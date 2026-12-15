@@ -362,8 +362,7 @@
 
     private async Task LogInUser()
     {
-        User user = new User();
-        isSuccess = await user.LogIn(loginUsername, loginPassword);
+        isSuccess = await User.LogIn(loginUsername, loginPassword);
 
         if (isSuccess)
         {
@@ -371,7 +370,7 @@
             // statusMessage = "Logged in successfully.";
             // loginUsername = string.Empty;
             // loginPassword = string.Empty;
-            await MySession.SetAsync("name", username);
+            await MySession.SetAsync("name", loginUsername);
             Navigation.NavigateTo("/usermenu");
         }
         else
@@ -382,8 +381,7 @@
 
     private async Task RegisterUser()
     {
-        User user = new User();
-        isSuccess = await user.Registration(username, name, password, email, extraInfo);
+        isSuccess = await User.Registration(username, name, password, email, extraInfo);
 
         if (isSuccess)
         {
